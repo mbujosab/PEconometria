@@ -9,15 +9,16 @@ Si estas preguntas están copiadas en el banco, aplica el mismo cambio:
 1. Práctica B de la sesión 22, R3 («Qué no cambia»): la opción b) dice ahora «La /longitud/ de la parte propia de =nox= se divide por 8,7 y s casi no cambia»; la opción c), «El R² disminuye mucho» (antes «cae mucho»); «Evalúa» dice «qué componente del error estándar depende de la colinealidad» (antes «responde a»).
 2. Práctica C de la sesión 22, R1 («VIF y significación»): la opción b) dice «Aumenta el error estándar; …» (antes «Infla»).
 3. Práctica C de la sesión 22, R3 («Predicción con colinealidad»): «Evalúa» dice «que la colinealidad afecta a las coordenadas, no al ajuste…» (antes «estropea»).
+4. Práctica A de la sesión 22, R2 («Factor de la varianza»): el enunciado dice ahora «Si la correlación entre dos regresores, $\boldsymbol x_2$ y $\boldsymbol x_3$, es 0,99, la varianza de cada coeficiente, respecto a la que tendría con $\rho_{\boldsymbol x_2\boldsymbol x_3}=0$…» (antes «con ρ = 0»). En esa práctica ρ es la correlación de las variables aleatorias de las que se sortean los regresores, y $\rho_{\boldsymbol x_2\boldsymbol x_3}$ la de los vectores de datos; una pregunta del banco que use ρ para la correlación entre dos regresores de datos debería escribir $\rho_{\boldsymbol x_2\boldsymbol x_3}$, como la lección 14.
 
 ## Reglas de redacción aplicadas (por si hay preguntas con la misma redacción)
 
-4. Lo que se mide, se divide o se acorta es la /longitud/ de la parte propia, no la parte propia: «la longitud de la parte propia de =nox= se ha dividido por 8,7», «mida la longitud de la parte propia».
-5. La longitud de la parte propia «se reduce al cerrarse el ángulo» (es la longitud del regresor en desviaciones por sen θ). No «se encoge con el ángulo», que puede leerse como «cuanto mayor el ángulo, menor la longitud».
-6. Un coeficiente o una combinación de coeficientes «se estima con precisión» o está «bien estimada», no «se mide» ni está «bien medida».
-7. Decisiones de un contraste: «el contraste F rechaza…», «ninguno de los dos contrastes t rechaza…», no «el F rechaza» ni «el t rechaza». «Se rechaza β₂ = 0 al nivel del 5 %», no «el efecto se detecta».
-8. La colinealidad «afecta a» las coordenadas y «no afecta al» ajuste; no «estropea». El VIF «indica» o «no determina»; no «dice», «avisa», «dicta» ni «decide». La raíz del VIF «multiplica» el error estándar; el error estándar «aumenta», no «se infla».
-9. Fuera los verbos coloquiales o metafóricos: «sube/baja/cae» (por «aumenta/disminuye/pasa a ser»), «sale negativo» (por «es negativo»), «se queda en», «se mueve» (por «cambia» o «varía»), «se nota», «poner números» (por «cuantificar»), «miran el subespacio» (por «dependen del subespacio»), «trae consigo», «desmonta», «vertebra», «descansa en», «la esconde», «le acompañan N dólares» (por «corresponden a N dólares»), «la tasación ordena bien las viviendas» (por «sigue bien al precio»).
+5. Lo que se mide, se divide o se acorta es la /longitud/ de la parte propia, no la parte propia: «la longitud de la parte propia de =nox= se ha dividido por 8,7», «mida la longitud de la parte propia».
+6. La longitud de la parte propia «se reduce al cerrarse el ángulo» (es la longitud del regresor en desviaciones por sen θ). No «se encoge con el ángulo», que puede leerse como «cuanto mayor el ángulo, menor la longitud».
+7. Un coeficiente o una combinación de coeficientes «se estima con precisión» o está «bien estimada», no «se mide» ni está «bien medida».
+8. Decisiones de un contraste: «el contraste F rechaza…», «ninguno de los dos contrastes t rechaza…», no «el F rechaza» ni «el t rechaza». «Se rechaza β₂ = 0 al nivel del 5 %», no «el efecto se detecta».
+9. La colinealidad «afecta a» las coordenadas y «no afecta al» ajuste; no «estropea». El VIF «indica» o «no determina»; no «dice», «avisa», «dicta» ni «decide». La raíz del VIF «multiplica» el error estándar; el error estándar «aumenta», no «se infla».
+10. Fuera los verbos coloquiales o metafóricos: «sube/baja/cae» (por «aumenta/disminuye/pasa a ser»), «sale negativo» (por «es negativo»), «se queda en», «se mueve» (por «cambia» o «varía»), «se nota», «poner números» (por «cuantificar»), «miran el subespacio» (por «dependen del subespacio»), «trae consigo», «desmonta», «vertebra», «descansa en», «la esconde», «le acompañan N dólares» (por «corresponden a N dólares»), «la tasación ordena bien las viviendas» (por «sigue bien al precio»).
 
 ## Aplicado
 
