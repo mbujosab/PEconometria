@@ -43,4 +43,4 @@ Origen: auditoría de comprensión de S22-A a S22-D (`Encargo-2026-11-27-auditor
 
 - Puntos 9 a 12 (añadidos por la tarde; misma búsqueda): ninguna pregunta usa `assess`, «tasación», «tasador» ni «la inmobiliaria», ni las cifras de las prácticas B y C ($53{,}8$, $-1\,983$/$-1\,985$, $-154{,}6$, $5\,412$). El único Montecarlo del banco es el de L-11-QueSignificaInsesgado, que no usa la tabla de la práctica A: sin cambios.
 
-Pendiente: commit en el banco y reimportar la categoría L-14-LeerElVIF en Moodle (pregunta del cuestionario voluntario de L-14), cuando el campus vuelva a responder.
+Commit 673fd40 en el banco (27-11). Categoría L-14-LeerElVIF reimportada en Moodle el 28-11 (280 variantes; ranura del cuestionario voluntario de L-14 comprobada).

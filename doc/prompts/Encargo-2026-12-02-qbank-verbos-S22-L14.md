@@ -1,6 +1,6 @@
 # Aviso al banco de preguntas: verbos apropiados en la lección 14 y en las prácticas de la sesión 22 (02-12-2026)
 
-Origen: barrido de verbos hecho con el autor el 02-12 en la lección 14, en las prácticas A, B, C y D de la sesión 22 y en una frase de la práctica B de la sesión 20 (commits b89736d y siguiente). No ha cambiado ninguna cifra ni ninguna afirmación de fondo; solo la manera de decirlas. Revisa las preguntas del banco (`preguntas/*.json`, incluida `reserva/`) que usen alguna de estas redacciones y adáptalas; si no hay ninguna, anótalo en «Aplicado».
+Origen: barrido de verbos hecho con el autor el 02-12 en la lección 14, en las prácticas A, B, C y D de la sesión 22 y en una frase de la práctica B de la sesión 20 (commits b89736d y siguiente). No ha cambiado ninguna cifra ni ninguna afirmación de fondo, salvo en el punto 11 (añadido el 03-12); en los demás, solo la manera de decirlas. Revisa las preguntas del banco (`preguntas/*.json`, incluida `reserva/`) que usen alguna de estas redacciones y adáptalas; si no hay ninguna, anótalo en «Aplicado».
 
 ## Preguntas de reserva de las prácticas que han cambiado
 
@@ -19,6 +19,10 @@ Si estas preguntas están copiadas en el banco, aplica el mismo cambio:
 8. Decisiones de un contraste: «el contraste F rechaza…», «ninguno de los dos contrastes t rechaza…», no «el F rechaza» ni «el t rechaza». «Se rechaza β₂ = 0 al nivel del 5 %», no «el efecto se detecta».
 9. La colinealidad «afecta a» las coordenadas y «no afecta al» ajuste; no «estropea». El VIF «indica» o «no determina»; no «dice», «avisa», «dicta» ni «decide». La raíz del VIF «multiplica» el error estándar; el error estándar «aumenta», no «se infla».
 10. Fuera los verbos coloquiales o metafóricos: «sube/baja/cae» (por «aumenta/disminuye/pasa a ser»), «sale negativo» (por «es negativo»), «se queda en», «se mueve» (por «cambia» o «varía»), «se nota», «poner números» (por «cuantificar»), «miran el subespacio» (por «dependen del subespacio»), «trae consigo», «desmonta», «vertebra», «descansa en», «la esconde», «le acompañan N dólares» (por «corresponden a N dólares»), «la tasación ordena bien las viviendas» (por «sigue bien al precio»).
+
+## Cambio de interpretación en la práctica C de la sesión 22 (03-12, commit c825573)
+
+11. Actividad 6, «Lo que debe observar»: en el modelo de =cost= sobre =miles= y =uhatAge= (la parte propia de =age=), el coeficiente de =miles=, 53,45, ya no se describe como «el efecto de las millas sin descontar nada». La interpretación sigue siendo ceteris paribus respecto de los regresores del modelo: lo que se mantiene fijo es =uhatAge=, no =age=. Como age = a0 + a1·miles + uhatAge, con =uhatAge= fijo mil millas más implican a1 = 7,43 semanas más de edad, y 53,45 ≈ −154,6 + 28,02·7,43 es el efecto de las millas a edad fija más el de esas semanas. Una pregunta u opción del banco que diga que ese coeficiente (o el de una regresión simple) es el efecto «sin mantener nada fijo» o «sin descontar nada» debe decir qué se mantiene fijo (los demás regresores del modelo) y qué cambia con el regresor (lo que lo acompaña a través de la regresión auxiliar). Este punto sí cambia una afirmación de fondo, no solo la redacción.
 
 ## Aplicado
 
