@@ -32,8 +32,8 @@ scalar R   = 2000          # número de réplicas
 scalar tc  = critical(t, n-3, 0.025)
 matrix rhos = {0, 0.9, 0.99, 0.999}
 outfile --quiet montecarlo.txt
-    printf "n = %d, beta = (1, 1, 1), sigma = 1, %d replicas por cada rho\n\n", n, R
-    printf "%7s %8s %8s %10s %10s %10s %10s %10s %8s %8s %8s\n", "rho", "corr", "VIF", "var(b2)", "formula", "cov(b2,b3)", "var(b2+b3)", "var(b2-b3)", "SRC", "R2", "%|t|>tc"
+    printf "n = %d, beta = (1, 1, 1), sigma = 1, %d replicas por cada rho, tc = %.3f\n\n", n, R, tc
+    printf "%6s %8s %7s %9s %9s %9s %10s %10s %10s %7s %7s %8s\n", "rho", "corr", "VIF", "var(b2)", "formula", "var(b3)", "cov(b2,b3)", "var(b2+b3)", "var(b2-b3)", "SRC", "R2", "%|t|>tc"
     loop j=1..4 --quiet
         scalar rho = rhos[j]
         set seed 2026
@@ -57,7 +57,7 @@ outfile --quiet montecarlo.txt
             rechazos += abs($coeff(x2)/$stderr(x2)) > tc
         endloop
         matrix Cov_estimaciones = mcov(estimaciones)
-        printf "%7.3f %8.4f %8.1f %10.4f %10.4f %10.4f %10.4f %10.4f %8.2f %8.4f %8.1f\n", rho, corr(x2, x3), 1/(1-corr(x2,x3)^2), Cov_estimaciones[1,1], Var_b2_en_X_observada, Cov_estimaciones[1,2], Cov_estimaciones[1,1]+Cov_estimaciones[2,2]+2*Cov_estimaciones[1,2], Cov_estimaciones[1,1]+Cov_estimaciones[2,2]-2*Cov_estimaciones[1,2], meanc(SRC_y_R2[,1]), meanc(SRC_y_R2[,2]), 100*rechazos/R
+        printf "%6.3f %8.4f %7.1f %9.4f %9.4f %9.4f %10.4f %10.4f %10.4f %7.2f %7.4f %8.1f\n", rho, corr(x2, x3), 1/(1-corr(x2,x3)^2), Cov_estimaciones[1,1], Var_b2_en_X_observada, Cov_estimaciones[2,2], Cov_estimaciones[1,2], Cov_estimaciones[1,1]+Cov_estimaciones[2,2]+2*Cov_estimaciones[1,2], Cov_estimaciones[1,1]+Cov_estimaciones[2,2]-2*Cov_estimaciones[1,2], meanc(SRC_y_R2[,1]), meanc(SRC_y_R2[,2]), 100*rechazos/R
         if j == 1
             matrix estimaciones_rho0 = estimaciones
         elif j == 3
