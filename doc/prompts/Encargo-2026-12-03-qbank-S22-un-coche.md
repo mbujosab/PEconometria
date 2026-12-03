@@ -66,8 +66,10 @@ Origen: lectura del autor del 03-12 de las prácticas A y C de la sesión 22. Ca
 - Punto 9: ninguna retroalimentación enlaza al PDF de la práctica A.
 Sin cambios en el banco.
 
-- Punto 12 (añadido por la tarde): pendiente.
-- Punto 13 (añadido por la tarde): pendiente.
-- Punto 14 (añadido por la tarde): pendiente.
-- Punto 15 (añadido por la noche): pendiente.
-- Punto 16 (segunda auditoría): pendiente.
+03-12-2026, puntos 12 a 16. Misma búsqueda (`preguntas/*.json`, incluida `reserva/`, y constructores).
+
+- Punto 12: ninguna pregunta usa la tabla de la práctica A ni la aproximación de dos sumandos. La única varianza de una combinación de estimadores (L-16-CategoriaBaseYTrampa, diferencia de dos coeficientes) ya usa la regla completa, Var + Var − 2 Cov. Sin cambios.
+- Punto 13: ninguna pregunta usa los datos de Boston, `restrict` ni «longitud propia». Los factores del error estándar del banco (L-14-TablaAntesYDespues, L-14-EfectoParcialOColinealidad, L-14-LeerElVIF, L-14-SubespacioEstableCoordenadasNo, L-14-UnaSalidaConSusVIF-x3) comparan siempre con el regresor sin variación compartida (modelo corto con un solo regresor, o «si no compartiese variación con los demás»): son la raíz del VIF y lo dicen. Con dos regresores no constantes el banco ya da el mismo VIF a los dos (L-14-QueHacerConLaColinealidad, L-14-SubespacioEstableCoordenadasNo). Sin cambios.
+- Punto 14: ninguna pregunta usa la tasación ni `otrosTasac`. La única mención de la familia ortogonal (reserva/L-10-FamiliaOrtogonalYR2) trata regresores mutuamente ortogonales. Sin cambios.
+- Punto 15: ninguna pregunta usa `data3-7` (ver puntos 1 y 2), así que no hay contrastes $t$ sobre el coche. Los coches del banco son muestras de coches distintos. No aparecen «equivale a suponer», «forma cuadrática» ni «añadido información» (L-14-QueHacerConLaColinealidad ya dice «Ortogonalizar no crea información»). El banco escribe $1/(1-\rho^2)$ solo donde define $\rho$ como la correlación muestral de los dos regresores (L-14-SubespacioEstableCoordenadasNo). Sin cambios.
+- Punto 16: ninguna pregunta llama «estimada» a la correlación o a la covarianza entre estimadores, ni usa las cifras de B, C o D. Por analogía con (iv): en L-14-EfectoParcialOColinealidad, la retroalimentación del régimen de colinealidad decía «y $\mathfrak s$ no ha cambiado» justo después de dar su cambio porcentual (hasta un 2,5 %). Ahora dice «y $\mathfrak s$ apenas ha cambiado» (cambio en `constructores/L-14/construir_L14.py`, JSON regenerado, `make lint LECCION=14` sin errores). Sin commit ni subida a Moodle.
