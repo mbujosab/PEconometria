@@ -26,4 +26,8 @@ Si estas preguntas están copiadas en el banco, aplica el mismo cambio:
 
 ## Aplicado
 
-(pendiente)
+03-12-2026. Búsqueda en todas las preguntas del banco (`preguntas/*.json`, incluida `reserva/`) y en los constructores.
+
+- Puntos 1 a 4: el banco no tiene copiada ninguna pregunta de reserva de S22. La única ρ entre dos regresores está en L-14-SubespacioEstableCoordenadasNo (pospuesta con lo demás).
+- Punto 11: ninguna pregunta dice «sin descontar nada» ni «sin mantener nada fijo».
+- Puntos 5 a 10: afectan a 8 preguntas de L-14 y aparecen también en L-11, L-12, L-13 y L-15. Decisión del instructor: no se aplican este curso, ni siquiera en L-14, para hacerlo en todas las lecciones a la vez. Anotado en el TODO.org del banco, «Para el curso 2027-28», «Verbos apropiados en todo el banco». Sin cambios en el banco.
