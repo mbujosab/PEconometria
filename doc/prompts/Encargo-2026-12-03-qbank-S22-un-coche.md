@@ -1,6 +1,6 @@
 # Aviso al banco de preguntas: `data3-7` es un solo coche; actividad 7 nueva en la práctica C de la sesión 22 (03-12-2026)
 
-Origen: lectura del autor del 03-12 de las prácticas A y C de la sesión 22. Cambios hechos en el curso el 03-12 (sin commitear todavía al escribir este aviso; el commit se anotará aquí). Revisa las preguntas del banco (`preguntas/*.json`, incluida `reserva/`) afectadas por los puntos siguientes y adáptalas; si no hay ninguna, anótalo en «Aplicado».
+Origen: lectura del autor del 03-12 de las prácticas A y C de la sesión 22. Cambios hechos en el curso el 03-12 (commit 33bfaad). Revisa las preguntas del banco (`preguntas/*.json`, incluida `reserva/`) afectadas por los puntos siguientes y adáptalas; si no hay ninguna, anótalo en «Aplicado».
 
 ## Corrección de fondo: los datos son de un solo coche
 
