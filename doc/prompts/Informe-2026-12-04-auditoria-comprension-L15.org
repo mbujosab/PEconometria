@@ -1,0 +1,203 @@
+#+TITLE: Auditoría de comprensión de la lección 15 (formas funcionales con logaritmos), lectura independiente
+#+DATE: 2026-12-04
+#+LANGUAGE: es
+
+Fichero auditado: =org-lessons/S23-Lecc15.org= (783 líneas en el estado de hoy, con los cambios sin commitear de las líneas 35, 64 y 758; los números de línea de este informe son los del fichero), con su figura =img/S23-Lecc15/NubeNox_fila.png= (abierta y cotejada con el código de =img/S23-Lecc15/figuras-S23-Lecc15.org=).
+
+Cómo he comprobado: las cifras, ejecutando una copia de =img/S23-Lecc15/S23-Lecc15-cifras.inp= con =gretlcli -b= en el directorio temporal del agente, más un guion auxiliar mío (mismo directorio) para las cifras que el guion no imprime (salarios previstos con 12 y 16 años, número de trabajadores con =educ= = 0, rango de =sqrft=, $\hat y$ del barrio con cinco decimales, $t$ de $H_0\!:\beta_{\text{lnox}}=0$, correlación de los logaritmos de trabajo y capital, número de barrios con =nox= entre 4 y 7); las cuentas escritas con operandos redondeados, con python3. Las remisiones, abriendo el =.org= de la lección citada y, para los enlaces =#page=N=, extrayendo esa página del PDF compilado con =pdftotext=. No he abierto ninguno de los cuatro informes que el encargo excluye.
+
+* Veredicto
+
+Sí: un alumno que ha seguido el curso hasta la lección 14 puede entender esta lección leyendo los apuntes por su cuenta. Las cuatro lecturas, la tabla de elasticidades, Cobb–Douglas y la corrección de la previsión están bien construidas, todas las cifras que he podido recalcular coinciden con la salida de Gretl y todas las remisiones a lecciones y prácticas llevan a donde dicen. No he encontrado ningún error de contenido que enseñe algo falso.
+
+Hay tres puntos donde el alumno puede atascarse:
+1. El «cálculo exacto» $e^{\Delta}-1$ aparece (l. 156, 188) sin el paso que lo obtiene de $\Delta=\log(1+p)$; la justificación llega más tarde y por otra vía (l. 211).
+2. «La tabla de las cuatro formas» nombra tres tablas distintas en el apartado del log-log (l. 303, 327, 333), y el enlace de la l. 303 lleva a una que no muestra lo que la l. 327 le atribuye.
+3. En el modelo restringido de Cobb–Douglas (l. 377) la sustitución anunciada, $\gamma=1-\alpha$, no produce la ecuación que se escribe, que corresponde a $\alpha=1-\gamma$.
+
+El resto son leves: cuentas con operandos redondeados que no dan la cifra escrita, un $t$ escrito como cociente, algunas afirmaciones sin su condición y detalles de notación de la figura.
+
+Recuento: 0 graves, 3 medios, 13 leves.
+
+* Hallazgos
+
+** M1 (media) — El cálculo exacto $e^{\Delta}-1$ se usa antes de obtenerlo (l. 150, 156, 188; se justifica en l. 211)
+
+Cita: l. 156, «un $12{,}3$ % aproximadamente; el cálculo exacto, $e^{-0{,}1233}-1$, da un $11{,}6$ % menos»; l. 188 (transparencia), «*Cálculo exacto*: un año más, $e^{0{,}08274}-1=0{,}0863$».
+
+Problema: la l. 150 deduce $\log y'-\log y=\log(1+p)$ y de ahí la aproximación, pero no despeja $p$: no dice que, si el logaritmo varía en $\Delta$, el cambio relativo exacto es $p=e^{\Delta}-1$. Un alumno que «no usa el logaritmo y la exponencial con soltura» encuentra en la l. 156 una fórmula nueva sin su origen. La justificación llega en la l. 211, por otra vía (el cociente de dos predicciones), y la recapitulación (l. 484) la da como «el cálculo exacto $e^{\Delta}-1$» sin más. Es la cuenta que más se repite en la lección y en las preguntas 3 y 4.
+
+Comprobado: los valores son correctos ($e^{-0{,}1233}-1=-0{,}1160$; $e^{0{,}0827}-1=0{,}0863$). Lo que falta es el paso, no la cifra.
+
+Corrección propuesta: al final de la l. 150, añadir «Despejando, $1+p=e^{\Delta}$: el cambio relativo exacto que corresponde a una variación $\Delta$ del logaritmo es $p=e^{\Delta}-1$».
+
+** M2 (media) — «La tabla de las cuatro formas» designa tres tablas distintas (l. 303, 327, 333)
+
+Citas: l. 303, «La conexión con la aproximación $\log(1+p)\approx p$ [[#cuatro-formas][de la tabla de las cuatro formas]]»; l. 327, «Como muestra la tabla de las cuatro formas, que la elasticidad sea constante o cambie con el punto no lo determinan los datos»; l. 333, «La tabla de las cuatro formas la estimó con =rooms= como único regresor adicional, $-0{,}72$. [...] Los demás coeficientes de ese modelo se leen con esa tabla».
+
+Problema: en la l. 303 el nombre, con enlace, es la tabla de lecturas de la l. 121. En la l. 327 es la tabla de elasticidades de las l. 311–317 (la única que muestra que la elasticidad cambia o no con el punto); el alumno que recuerda el enlace de la l. 303 vuelve a la tabla de la l. 121, que no dice nada de elasticidades por punto. En la l. 333 la primera mención es la tabla de =hprice2= de la l. 134 (la que da $-0{,}72$) y la segunda («esa tabla») vuelve a la de la l. 121. Un mismo nombre para tres objetos obliga a adivinar el referente.
+
+Comprobado: la tabla de la l. 121 no contiene elasticidades por punto; la de la l. 134 contiene $-0{,}7177$; la de las l. 311–317 contiene $\eta$ para las cuatro formas.
+
+Corrección propuesta: en la l. 327, «Como muestra la tabla anterior de elasticidades»; en la l. 333, «La tabla de lecturas con =hprice2= la estimó [...]» y «se leen con la tabla de las cuatro lecturas».
+
+** M3 (media) — Modelo restringido de Cobb–Douglas: la sustitución anunciada no da la ecuación escrita (l. 377)
+
+Cita: «con $\gamma=1-\alpha$, $\log Q-\log L=\log A\,\mathit 1+\gamma\,(\log K-\log L)+U$».
+
+Problema: sustituyendo $\gamma=1-\alpha$ en $\log Q=\log A+\alpha\log L+\gamma\log K+U$ se obtiene $\log Q-\log K=\log A+\alpha(\log L-\log K)+U$, no la ecuación escrita. La ecuación escrita sale de $\alpha=1-\gamma$: $\log Q=\log A+(1-\gamma)\log L+\gamma\log K+U$, y pasando $\log L$ al regresando, $\log Q-\log L=\log A+\gamma(\log K-\log L)+U$. El alumno que rehace el paso, como la lección 13 le enseñó a hacer (=S19-Lecc13.org=, l. 323: el término sin coeficiente «pasa al lado de $\boldsymbol y$»), llega a otra regresión y no entiende de dónde sale la del texto. Las dos regresiones son equivalentes y dan las mismas estimaciones restringidas, pero eso el alumno no lo sabe.
+
+Comprobado: rehecha la sustitución en los dos sentidos. Con la salida del guion, el coeficiente de la regresión escrita es $0{,}289=\hat\gamma_r$, y $\hat\alpha_r=0{,}711$, como dice el texto.
+
+Corrección propuesta: escribir «con $\alpha=1-\gamma$».
+
+** L1 (leve) — Cuentas con operandos redondeados que no dan la cifra escrita (l. 393, 408, 211, 325)
+
+Citas: l. 393 (transparencia), «la previsión $18879\cdot1{,}042=19667$ dólares»; l. 408, «$18879\times1{,}042=19667$ dólares»; l. 211, «$e^{0{,}584+0{,}0827\cdot16}=6{,}74$ con dieciséis. El cociente $6{,}74/4{,}84=1{,}392$»; l. 325, «con $8{,}7$, el precio ajustado baja a $11842$» (tras dar $41308-3387\,\text{nox}$ en la l. 324).
+
+Problema: el alumno que rehace cada cuenta con los números que tiene delante obtiene otra cifra: $18879\times1{,}042=19672$; $e^{0{,}584+0{,}0827\cdot16}=6{,}73$ y $6{,}74/4{,}84=1{,}393$; $41308-3387\cdot8{,}7=11841$.
+
+Comprobado: las cifras del texto son las de Gretl con todos los decimales (salida: «corregida=19667», factor $1{,}04173$; mi guion: $w_{16}=6{,}7375$, cociente $1{,}3923$; $\hat y(8{,}7)=11842{,}19$). Ninguna es errónea; lo que no cuadra es la cuenta escrita.
+
+Corrección propuesta: escribir el factor como $1{,}0417$ ($18879\times1{,}0417=19666$, o dar «$\approx19667$»); en la l. 211 dar $e^{0{,}584+0{,}0827\cdot16}=6{,}73$ o decir que las cifras se calculan con los coeficientes sin redondear; en la l. 325, $11841$ o el mismo aviso.
+
+** L2 (leve) — Un $t$ escrito como cociente de valores redondeados, que da otra cifra (l. 335)
+
+Cita: «$t=(\hat\beta_{\text{lnox}}-(-1))/\mathrm{ee}(\hat\beta_{\text{lnox}})=(-0{,}954+1)/0{,}117=0{,}40$».
+
+Problema: la Guía prohíbe escribir un $t$ como cociente de redondeados, y aquí el motivo se ve: $0{,}046/0{,}117=0{,}393$, que el alumno redondea a $0{,}39$, no a $0{,}40$.
+
+Comprobado: la salida del guion da $t=0{,}40$ y $p=0{,}69$.
+
+Corrección propuesta: dejar la fórmula con los símbolos y dar el valor de Gretl: «$t=(\hat\beta_{\text{lnox}}+1)/\mathrm{ee}(\hat\beta_{\text{lnox}})=0{,}40$».
+
+** L3 (leve) — «Como supone el modelo ($E[U\mid\boldsymbol X]=\mathit 0$, lección 9)» (l. 410)
+
+Cita: «si la esperanza de $U$ es cero, como supone el modelo ($E[U\mid\boldsymbol X]=\mathit 0$, lección 9)».
+
+Problema: la lección 9 dice lo contrario: para $U$, la exogeneidad es un corolario, no un supuesto; el supuesto adicional es el de $V$ en el modelo empírico. La misma lección 15 lo dice así en la l. 379.
+
+Comprobado: =S12-Lecc09.org=, PDF p. 16: «Que la exogeneidad sea un corolario tiene una contrapartida. La U de esta lección es Y − E[Y | X] [...] Para V esto no es un corolario: es un supuesto adicional».
+
+Corrección propuesta: «si la esperanza de $U$ es cero, como ocurre en el modelo ($E[U\mid\boldsymbol X]=\mathit 0$, lección 9)».
+
+** L4 (leve) — «Lo único que se ha enunciado sin demostrar» (l. 486; también l. 474)
+
+Cita: l. 486, «Lo único que se ha enunciado sin demostrar es la esperanza de $e^{U}$ para $U$ normal [...] La lección 12 enunció también la propiedad de la normal de la que dependen las distribuciones $t$ y $F$; con esta son dos».
+
+Problema: en la lección hay más afirmaciones sin demostración: que $\mathrm E(e^{U})>1$ para cualquier distribución con esperanza cero (l. 410, solo con un argumento intuitivo de convexidad) y que las elasticidades de Cobb–Douglas coinciden con las participaciones de los factores en competencia perfecta (l. 371). Además, la lección 12 no dejó sin demostrar la distribución $t$: la remite al apéndice. El alumno que contrasta «lo único» con lo leído puede confundirse sobre qué se ha demostrado.
+
+Comprobado: =S17-Lecc12.org=, l. 868: «la distribución $t_{n-k}$ del estadístico [...] se han enunciado en la sesión y demostrado en el [apéndice]».
+
+Corrección propuesta: «El resultado sobre la normal que se ha enunciado sin demostrar es [...]», y suprimir «con esta son dos» o decir que la de la lección 12 se demuestra en el apéndice.
+
+** L5 (leve) — Lecturas de Cobb–Douglas sin «aproximadamente» (l. 371)
+
+Cita: «si el trabajo varía en la fracción $p$, el producto varía en la fracción $\alpha\,p$ [...] si los dos factores aumentan en la misma fracción $p$, el producto aumenta en la fracción $(\alpha+\gamma)\,p$».
+
+Problema: toda la lección insiste en que estas lecturas son aproximaciones válidas para $p$ pequeño, y aquí se enuncian como identidades sin su condición. El cálculo exacto es $(1+p)^{\alpha+\gamma}-1$ (l. 160 da la fórmula general).
+
+Comprobado: con $\alpha+\gamma=1{,}051$ y $p=0{,}5$, la lectura da $0{,}525$ y el cálculo exacto $1{,}5^{1{,}051}-1=0{,}531$.
+
+Corrección propuesta: añadir «aproximadamente, para $p$ pequeño» en las dos frases.
+
+** L6 (leve) — $\beta_2$ donde la lección usa $\hat\beta_2$ (l. 268 y pie de la figura, l. 274)
+
+Citas: l. 268, «En niveles depende del punto, $\eta=\beta_2\,x/\hat y$»; l. 274, «en la curva roja la elasticidad es $\beta_2/\hat y$».
+
+Problema: se mezcla el parámetro poblacional con el ajuste $\hat y$, y los valores que siguen ($-0{,}47$, $-0{,}82$, $-2{,}5$) son de la estimación. Los apuntes (tabla de las l. 311–317 y l. 325) escriben $\hat\beta_2$, y la regla del curso pide distinguir parámetro y estimación.
+
+Corrección propuesta: $\hat\beta_2$ en las dos frases.
+
+** L7 (leve) — La figura escribe «ln» y muestra precios topados sin explicarlos (figura, l. 274)
+
+Problema: la lección fija la notación $\log$ (l. 68) y la figura escribe $\ln(\text{nox})$, $\ln(\text{price})$ y $\ln(\text{precio})$; el alumno ve dos notaciones (y dos rótulos, «price» y «precio») para lo mismo. Además, en el panel izquierdo hay una fila de barrios en $50$ mil dólares (y en el derecho en $\log=10{,}82$), en parte tapada por las leyendas, que el texto no explica: el alumno no sabe si es un rasgo de los datos.
+
+Comprobado: figura abierta; en =figuras-S23-Lecc15.org= los rótulos usan =\ln= y las leyendas tienen fondo blanco con opacidad $0{,}85$. Las rectas, colores (azul, rojo, verde), ecuaciones ($41{,}3-3{,}39\,\text{nox}$; $55{,}8-19{,}6\ln\text{nox}$; $11{,}71-1{,}04\ln\text{nox}$), la coincidencia entre 4 y 7 y las predicciones en $8{,}7$ coinciden con el pie y con Gretl.
+
+Corrección propuesta: usar $\log$ en los rótulos de la figura; añadir al pie «los barrios en $50$ mil dólares son los de precio topado en ese valor» (o una frase equivalente) o dejar la leyenda fuera de la nube.
+
+** L8 (leve) — Decisiones sin nivel (l. 335; pregunta 9, l. 614–616)
+
+Citas: l. 335, «$H_0\!:\beta_{\text{lnox}}=0$ se rechaza con claridad ($t=-8{,}17$)»; pregunta 9, opción 3, «$H_0\!:\beta_{\text{lnox}}=0$ se rechaza [...] y $H_0\!:\beta_{\text{lnox}}=-1$ no se rechaza ($t=0{,}40$)».
+
+Problema: la Guía pide que cada decisión lleve su nivel. En la opción correcta de la pregunta 9 las dos decisiones van sin él.
+
+Comprobado: $t=-8{,}168$ con 501 grados de libertad (guion auxiliar); se rechaza a cualquier nivel habitual.
+
+Corrección propuesta: «se rechaza al 1 %» en la l. 335 y «al 5 %» en las opciones de la pregunta 9.
+
+** L9 (leve) — Pregunta 5: la lección pide el cálculo exacto para un 10 % y la respuesta marca el aproximado (l. 565–569, 704)
+
+Problema: la transparencia del nivel-log (l. 237) da para un 10 % la cifra exacta («unos $28$ mil más, con el cálculo exacto»), y la explicación de la respuesta reconoce que para un 10 % «ya tiene un error apreciable». El alumno que sigue la lección calcula $10951\cdot\log(1{,}1)=1044$ y no encuentra esa opción; «unos $1095$» sigue siendo la única razonable, pero le hace dudar.
+
+Comprobado: $10951\cdot0{,}1=1095$; $10951\cdot\log(1{,}1)=1043{,}7$.
+
+Corrección propuesta: redactar la opción 2 como «Unos $1095$ dólares menor con la aproximación ($1044$ con el cálculo exacto)», o preguntar por un 1 %.
+
+** L10 (leve) — «Cuando una variable positiva toma el valor cero» (l. 448)
+
+Problema: una variable que toma el valor cero no es positiva; es no negativa. La frase se contradice.
+
+Corrección propuesta: «Cuando una variable no negativa toma el valor cero».
+
+** L11 (leve) — $\mathrm E(e^{U})=e^{\sigma^2/2}$ sin la condición de esperanza cero (l. 474, 486; l. 408)
+
+Cita: l. 474, «$\mathrm{E}(e^{U})=e^{\sigma^2/2}$ con $U$ normal».
+
+Problema: la igualdad vale para $U$ normal de esperanza cero y varianza $\sigma^2$; con esperanza $\mu$ es $e^{\mu+\sigma^2/2}$. La l. 408 («Con $U$ normal de varianza $\sigma^2$») tiene el contexto de $E[U\mid\boldsymbol X]=\mathit 0$, pero la recapitulación enuncia la identidad sola.
+
+Corrección propuesta: «con $U$ normal de esperanza cero y varianza $\sigma^2$».
+
+** L12 (leve, apreciación) — La elasticidad como «la medida» de la disposición a pagar (l. 283, 333)
+
+Citas: l. 283, «la elasticidad del precio respecto de =nox= es esa medida»; l. 333, «es la medida de esa disposición a pagar».
+
+Problema (apreciación mía, no comprobada en Harrison y Rubinfeld): la disposición marginal a pagar se mide en dólares por unidad de contaminación, es decir, por la derivada del precio, no por la elasticidad, que es su versión relativa. El alumno puede quedarse con que la elasticidad es una cantidad en dinero.
+
+Corrección propuesta: «la elasticidad del precio respecto de =nox= resume esa medida en términos relativos».
+
+** L13 (leve) — Verbo causal fuera de la excepción (l. 209)
+
+Cita: «la hipótesis de que la educación multiplica el salario por un factor constante es más verosímil que la de que le suma una cantidad fija».
+
+Problema: la Guía reserva los verbos causales para superficie y precio de una vivienda; aquí se dice de educación y salario. No confunde, pero choca con las l. 205 y 209, que leen el mismo coeficiente con «le acompaña».
+
+Corrección propuesta: «la hipótesis de que el salario esperado se multiplique por un factor constante con cada año de educación [...]».
+
+* Comprobado sin hallazgo
+
+** Derivaciones rehechas
+- $\log y'-\log y=\log(y'/y)=\log(1+p)$ y la aproximación $\log(1+p)\approx p$: $\log 1{,}01=0{,}00995$, $\log 1{,}05=0{,}0488$, $\log 1{,}10=0{,}0953$ (l. 150).
+- Las cuatro lecturas de la tabla de la l. 121 y su aplicación con =hprice2= (l. 136–139): $-10951\cdot0{,}01=-109{,}5$; $-0{,}718\cdot0{,}01=-0{,}0072$.
+- Cálculo exacto en las cuatro formas: log-nivel $e^{-0{,}1233}-1=-0{,}116$ (l. 156); salarios $e^{0{,}0827}-1=0{,}0863$ y $e^{4\cdot0{,}0827}-1=0{,}392$ (l. 188, 211); nivel-log $297{,}9\log(1+p)$ con $p=0{,}01;0{,}1;0{,}5$: $2{,}96$, $28{,}4$, $120{,}8$ mil, $296$, $284$, $242$ dólares por pie (l. 255); en $4000$ pies $7{,}36$ exacto frente a $7{,}45$ aproximado («unos 7 mil», l. 237); log-log con $p=0{,}5$: $\log 1{,}5=0{,}405$, $-0{,}718\cdot0{,}405=-0{,}291$, $e^{-0{,}291}=0{,}7475$ (l. 160); Wooldridge $1{,}5^{-0{,}954}-1=-0{,}321$ y $-0{,}954\cdot0{,}5=-0{,}477$ (l. 286).
+- $\text{price}=e^{\beta_1+\beta_3\text{rooms}+U}\,\text{nox}^{\beta_2}$ a partir del log-log (l. 103); $\widehat{\text{wage}}=1{,}79\cdot1{,}086^{\text{educ}}$ (l. 213).
+- Definición de elasticidad, $\frac{dy}{dx}\frac{x}{y}=\frac{d\log y}{d\log x}$, y la conexión $\log(1+q)/\log(1+p)\approx q/p$ (l. 301–307); invariancia a las unidades con $\log(cx)=\log c+\log x$ (l. 307, 446).
+- Tabla de elasticidades de las l. 311–317: $d\hat y/dx$ y $\eta$ en las cuatro formas, con $\hat y$ el ajuste en niveles.
+- Cobb–Douglas: paso a logaritmos (l. 369), rendimientos a escala, contraste $F=(\mathrm{SRC}_r-\mathrm{SRC})/\mathfrak s^2$ con $q=1$: $(1{,}308-1{,}222)/0{,}236^2=1{,}54$; $t^2$ con la suma: $((1{,}051-1)/0{,}041)^2\approx1{,}55$; el desplazamiento del reparto hacia el capital ($0{,}245\to0{,}289$). El modelo restringido, salvo el rótulo de la sustitución (M3).
+- Mediana y esperanza de $e^{U}$: mediana $e^{\boldsymbol x\cdot\boldsymbol\beta}$ con $U$ simétrica (orden conservado por la exponencial); $e^{\pm0{,}3}=1{,}35$ y $0{,}74$; $\mathrm E(e^U)>1$ por convexidad (Jensen); $e^{\sigma^2/2}$ con $U$ normal centrada; corrección de Duan.
+- Cambio de unidades: en log-log solo cambia la constante ($9{,}234-6{,}908=2{,}326$); con =nox= en otras unidades, la constante cambia en $\hat\beta_2\log c$ y la pendiente no; en niveles los coeficientes se reescalan; partes por cien millones a por millón multiplica el coeficiente por cien.
+- Respuesta a la pregunta 12: sumar una constante a una columna solo altera el coeficiente de la constante.
+
+** Cifras cotejadas con la salida de Gretl (todas coinciden)
+- Tabla de apertura (l. 41–44): los doce números y los cuatro $R^2$.
+- =wage1= (l. 179–180, 204, 208): coeficientes, errores estándar (incluidos los de las constantes, $0{,}685$ y $0{,}097$), $R^2$, intervalos $0{,}44$–$0{,}65$ y $0{,}068$–$0{,}098$; $4{,}84$ con doce años; $2$ trabajadores con =educ= $=0$.
+- =hprice1= (l. 226–232): coeficientes, ee, $R^2$; rango $1171$–$3880$; $9{,}29\,\mathrm m^2$; $14{,}0$ mil; $297\,900/1000=298$, $/4000=74$.
+- Elasticidades en niveles (l. 268, 324–325): $41308-3387\,\text{nox}$, $\hat y=28099$, $22680$, $11842$, $\eta=-0{,}47$, $-0{,}82$, $-2{,}49$; $R^2=0{,}182$ y $0{,}184$ («$0{,}18$ en ambos»); predicciones en $8{,}7$ ($11{,}8$ y $13{,}3$ mil) y en $12$ ($0{,}7$ y $7{,}0$ mil); log-log $-1{,}04$; 438 de 506 barrios con =nox= entre 4 y 7.
+- Wooldridge 4.5 (l. 283–289, 333–335): $-0{,}954$, $0{,}117$, intervalo $[-1{,}18;-0{,}72]$, $R^2=0{,}584$, $t=0{,}40$, $p=0{,}69$, $t=-8{,}17$, valor crítico $1{,}965\approx1{,}96$.
+- Cobb–Douglas (l. 354–359, 374–377): coeficientes, ee, $t$, $R^2$, $\mathfrak s=0{,}236$, $p=2{,}1\cdot10^{-6}$ y $0{,}0315$, $e^{1{,}844}=6{,}3$, suma $1{,}051$ (ee $0{,}041$), $F=1{,}54$, $p=0{,}23$, $F_c=4{,}30$, restringido $0{,}289$/$0{,}711$, SRC $1{,}222\to1{,}308$; correlación de los logaritmos de trabajo y capital $0{,}952$.
+- Previsión (l. 390–412): modelo $9{,}234+0{,}306\,\text{rooms}-0{,}718\log\text{nox}$; $\hat y=9{,}84579$; $e^{\hat y}=18879$; $\mathfrak s=0{,}286$; factor $e^{0{,}0409}=1{,}042$; $19667$; nivel-log $20065$; medias $22512$, $21672$ ($3{,}7$ %), $22576$; Duan $1{,}043$; correlación al cuadrado $0{,}595$ frente a $R^2=0{,}536$.
+- Preguntas: $e^{0{,}04}-1=0{,}0408$ (P3); $24{,}8$ % y $28{,}2$ % (P4); $1095$ y $1044$ (P5); $1{,}05$ % (P8).
+
+** Remisiones seguidas
+- Lección 13, PDF p. 19 y ancla =conjunto-individual= (l. 62): las tres regresiones con =nox=, =lnox= y las dos.
+- Lección 14: ángulo de $6{,}3^\circ$ y «parte propia» (l. 62, 375); PDF p. 15 y ancla =que-hacer-y-que-no= (l. 329): «misma magnitud en niveles y en logaritmos»; aviso sobre dos indicadoras complementarias (l. 490).
+- Lección 12: PDF p. 11 y ancla =contraste-t= (l. 335): contraste contra un valor distinto de cero, con la elasticidad unitaria como ejemplo; dualidad intervalo–contraste (=S17-Lecc12.org= l. 507), que justifica la l. 289; aviso sobre el rótulo «Desv. típica» (l. 205, nota).
+- Lección 9, PDF p. 16 y ancla =no-implica-causalidad= (l. 379): $V$ y $E[V\mid\boldsymbol X]=\mathit 0$, «ortogonal a las funciones de los regresores».
+- Lección 10: efecto parcial (l. 152, 371). Lección 11: cuasivarianza de los residuos $\mathfrak s^2=\mathrm{SRC}/(n-k)$ (l. 408), homocedasticidad (l. 450). Lección 8: $R^2$ como coseno al cuadrado (l. 215, 412). Lección 13: restricciones que fijan un valor, con el término que pasa al regresando (=S19-Lecc13.org= l. 323), y la fórmula del $F$ (l. 301). Lección 4: sumar una constante (P12). Lección 7: primera estimación MCO (l. 154).
+- Práctica C de la sesión 18, actividad 3 (=falsa-por-poco=, PDF p. 5): $31{,}9$ % de rechazos con $n=12$ y $99$ % con $n=120$ (nota de la l. 379).
+- Práctica D de la sesión 22, actividad 1 (=modelo-con-tasacion=, PDF p. 1) (l. 251).
+- Términos que el encargo citaba como posibles saltos y que sí están explicados: «sección cruzada» (lección 1, l. 292, y explicado en la propia l. 379), «convexa» (lección 4, l. 247, y explicado en la l. 410), «semielasticidad» (definida en l. 156), «tanto por uno» (l. 150: «la fracción $0{,}123$ es un $12{,}3$ %»), «forma funcional» y «en niveles» (usadas ya en las lecciones 13 y 14 y explicadas por el ejemplo en l. 62–64), «valor esperado» (lecciones 8, 9, 11 y 12).
+
+** Preguntas de repaso
+Las doce se pueden contestar con la lección; en todas la opción marcada es correcta y la única correcta, y la explicación coincide con el texto actual, salvo lo señalado en L8 (decisiones sin nivel en P9) y L9 (P5).
