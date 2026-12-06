@@ -1,0 +1,82 @@
+#+title: Segunda auditoría de comprensión de la práctica S26-B, gasto electoral con =vote1= (2026-12-06)
+
+Estado leído: =org-pract/S26-Prct-B-vote1-gasto-electoral.org= tal como estaba el 06-12-2026 a las 11:50 (fichero de las 00:43, sin commitear; PDF de 9 páginas y HTML de las 00:43), sus cinco salidas =.txt= (00:43) y el guion =org-pract/guiones/S26-Prct-B-vote1-gasto-electoral.inp=. *Nada aplicado.* Se ha leído como un alumno que ha seguido el curso hasta la lección 15 y las prácticas hasta la sesión 22, que acaba de hacer S25-B y que no ha visto la lección 16. De =doc/prompts/= solo se han abierto el encargo, la Guía de estilo y la estructura del informe modelo.
+
+Lo comprobado de forma sistemática, sin hallazgo:
+- El guion, ejecutado con =gretlcli -b= (Gretl 2022c) sobre una copia fuera del repositorio, termina sin errores y sus cinco salidas son idénticas, byte a byte, a los =.txt= del repositorio. El =.inp= coincide línea a línea con los bloques del =.org=. El fichero =.inp= tiene fecha del 08-11; su contenido es el actual.
+- Lo que el texto dice del fichero, mirado en Gretl: =vote1= trae =lexpendB= y no =lexpendA=; las etiquetas no dicen cómo se designa A ni quién es el titular; =shareA= coincide con $100\,\text{expendA}/(\text{expendA}+\text{expendB})$ (diferencia máxima $0{,}006$, por redondeo); cuatro candidatos A gastan más de un millón; A supera el $50$ % en $83$ elecciones, queda por debajo en $86$ y tiene $50$ exacto en $4$.
+- Todas las cifras del texto, una a una contra las salidas: $173$, $83$, $50{,}5$, $311$, $243$, $1471$, $0{,}3$, $22$ y $71$; $6{,}08$, $0{,}38$, $-6{,}62$, $15{,}9$, $-17{,}5$, $0{,}15$, $2{,}45$, $0{,}79$, $45{,}1$; $-0{,}53$, $0{,}53$, $-1{,}00$, $1{,}00$, $0{,}32$, $-1{,}59$, $0{,}52$, $6{,}35$, $0{,}27$, $10055$, $10115$; $0{,}464$, $0{,}015$, $50{,}0$, $0{,}856$, $0{,}792$; $3{,}79$, $1{,}41$, $2{,}70$, $5{,}78$, $-6{,}24$, $0{,}25$.
+- Las cifras derivadas, recalculadas: $6{,}08133/100=0{,}061$ y $-6{,}61527/100=-0{,}066$; $6{,}08\log(1{,}1)=0{,}58$; $6{,}08133\log 2=4{,}215$; la suma y su error estándar con =$vcv= (varianzas $0{,}14601$ y $0{,}14355$, covarianza $-0{,}00268$: $0{,}533$); $-1{,}59\log2=-1{,}10$ y $0{,}52\log2=0{,}36$; $10114{,}76-10055{,}08=59{,}68$, un $0{,}59$ %; $7{,}713464^2=59{,}50$ y el cociente, $1{,}003$; $26{,}8125+50\cdot0{,}463824=50{,}00$; $6{,}08-4{,}215=1{,}87$.
+- Los resultados que el texto enuncia, derivados aparte: la lectura nivel-log exacta, $\beta_2\log(1+p)$, y la aproximada; el efecto de un aumento proporcional de los dos gastos, $(\beta_2+\beta_3)\log(1+p)$; el modelo restringido con $\beta_3=-\beta_2$; la identidad $\text{shareA}=100\,r/(1+r)$; la comparabilidad de los dos $R^2$.
+- Los 14 enlaces a lecciones y prácticas: el =CUSTOM_ID= existe en el =.org= de destino y la página =#page== del PDF local es la de la sección o la actividad citadas (con el matiz de S26B2-8). Lo atribuido está allí: lección 15 («Nivel-log», p. 8; «Cuatro formas», p. 5; «Previsión con y sin logaritmos», p. 15), lección 13 (p. 17), lección 9 (p. 16; el título citado es literal), S25-B (actividad 2, p. 3).
+- Los enlaces que llegan a la práctica: solo =index.org= (PDF, HTML y guion). Ninguna lección ni práctica enlaza a ella.
+- La indicadora =democA= de la actividad 5: la Descripción dice qué es ($1$ si A es demócrata y $0$ si es republicano) y la actividad dice cómo se lee su coeficiente. El alumno que no ha visto la lección 16 puede seguirla.
+- Los comandos dados por conocidos, buscados en S04–S22 y en S25-B: todos usados antes (=sum()=, =$nobs=, =$vcv=, =critical=, =restrict=, =$test=, =$pvalue=). =log= es nuevo y está declarado.
+- Las preguntas, contestadas antes de leer las respuestas: las seis se pueden contestar con la práctica y las lecciones hasta la 15, y las respuestas contestan lo que se pregunta (con el matiz de S26B2-2).
+
+No se ha podido comprobar: los enlaces contra el sitio publicado (solo contra los ficheros locales), los menús en la interfaz gráfica (solo el catálogo de traducciones) y la versión de Gretl del laboratorio.
+
+* Veredicto
+
+Un alumno entiende la práctica leyéndola sola, y lo que entiende es correcto. No hay errores de contenido: las cifras, las fórmulas y las remisiones que introdujeron las frases del 06-12 son correctas. El obstáculo principal está en el párrafo que contesta la pregunta de la práctica (actividad 5): el supuesto de exogeneidad se enuncia con una $V$ que la práctica no ha presentado, cuando el modelo se ha escrito dos veces con $U$.
+
+Recuento: 0 graves, 1 medio, 7 leves.
+
+* Hallazgos
+
+** S26B2-1. $E[V\mid\boldsymbol X]=\mathit 0$ con una $V$ que la práctica no presenta — MEDIA
+- Fichero y línea: =org-pract/S26-Prct-B-vote1-gasto-electoral.org=, línea 297.
+- Cita: «hace falta el supuesto de exogeneidad del modelo empírico (lección 9), $E[V\mid\boldsymbol X]=\mathit 0$: que lo que el modelo no recoge, la calidad del candidato, si es el titular del escaño, lo reñida que se espera la elección, sea ortogonal a las funciones de los regresores».
+- Frase anterior al 06-12. Las ecuaciones con $+U$ de las líneas 157 y 193 sí son del 06-12.
+- Problema: $V$ aparece por primera vez dentro de la fórmula. El modelo de la actividad 2 y el restringido de la actividad 3 se escriben con $U$, y el texto no dice que $V$ es otro objeto ni cuál. El alumno puede leer $V$ como una errata de $U$, y entonces el supuesto le parece ya cumplido: para la $U$ de la lección 9 la ortogonalidad es un corolario. Es el párrafo del que depende el objetivo 4.
+- Comprobado: lección 9, p. 16, distingue $U=Y-E[Y\mid X]$ de la $V$ del modelo empírico. S25-B recibió el 06-12 la presentación de $V$ en la frase equivalente (su línea 245); S26-B no.
+- Corrección propuesta: «hace falta leer el modelo como modelo empírico (lección 9): su término de error es $V$, todo lo que influye en el voto y no está en el modelo (la calidad del candidato, si es el titular del escaño, lo reñida que se espera la elección), y el supuesto de exogeneidad es $E[V\mid\boldsymbol X]=\mathit 0$, que $V$ sea ortogonal a las funciones de los regresores».
+
+** S26B2-2. La pregunta 6 dice «la tabla» y «4 puntos»; la respuesta, «4,2» — LEVE
+- Líneas 306 (anterior) y 330 (retocada el 06-12).
+- Citas: «Un partido lee la tabla y concluye que, duplicando el gasto de sus candidatos, ganará $4$ puntos»; «su voto subiría $4{,}2$ puntos».
+- Problema: la última tabla que el alumno tiene delante es la de la actividad 5 («con la tabla delante», línea 271), cuyo coeficiente da $5{,}777\log2=4{,}0$ puntos. La respuesta usa el $4{,}2$ de la actividad 2 sin decirlo. El alumno que haga la cuenta con la tabla de la actividad 5 no reconoce el $4{,}2$.
+- Comprobado: $5{,}77732\times0{,}6931=4{,}00$; $6{,}08133\times0{,}6931=4{,}215$.
+- Corrección propuesta: en la pregunta, «lee la tabla de la Actividad 2 y concluye que […] ganará $4{,}2$ puntos».
+
+** S26B2-3. «Como en el modelo restringido de la Actividad 3, el voto ajustado depende solo del cociente de gastos» — LEVE
+- Línea 264. Frase del 06-12.
+- Problema: en el modelo restringido de la actividad 3 el voto ajustado depende también de =prtystrA=. «Solo» vale para el modelo de la cuota, no para el que se pone como término de comparación.
+- Comprobado: la salida =sumaCero.txt= (regresores =ldif= y =prtystrA=).
+- Corrección propuesta: «es otra forma funcional en la que, como en el modelo restringido de la Actividad 3, los dos gastos intervienen solo a través de su cociente».
+
+** S26B2-4. La fracción $p$ de la actividad 3 no se presenta — LEVE
+- Línea 191. Frase del 06-12.
+- Cita: «Si los dos candidatos aumentan su gasto en la misma fracción, el voto de A cambia en $(\beta_2+\beta_3)\log(1+p)$ puntos».
+- Problema: la fórmula usa $p$ y la frase no la nombra; tampoco dice que la fuerza del partido queda fija.
+- Corrección propuesta: «en la misma fracción $p$, con la fuerza del partido fija, el voto de A cambia en…».
+
+** S26B2-5. «Antes se guarda en =SRC= la suma de cuadrados del modelo sin restringir» — LEVE
+- Línea 193. Anterior al 06-12.
+- Problema: la frase cierra la descripción del segundo bloque, pero =scalar SRC = $ess= está en el primero, antes del =restrict=; «antes» no dice antes de qué. Falta además «de los residuos».
+- Comprobado: bloques =SumaCero= y =Sustitucion= (líneas 198–212).
+- Corrección propuesta: mover la frase a la descripción del primer bloque: «antes del =restrict=, =scalar SRC = $ess= guarda la suma de cuadrados de los residuos del modelo sin restringir, que el segundo bloque compara con la del restringido».
+
+** S26B2-6. «Las que ganó A», con cuatro elecciones en el $50$ % exacto — LEVE
+- Líneas 120 (anterior) y 132 (rótulo del =printf=).
+- Citas: «El =printf= cuenta las elecciones y las que ganó A, con la comparación =voteA > 50=»; «ganadas por A (voteA > 50)».
+- Problema: la línea 150 se corrigió el 06-12 a «obtiene más del $50$ % del voto en $83$»; la descripción del código y el rótulo de la salida siguen diciendo «ganó». En cuatro elecciones =voteA= vale $50$ exacto, y esas no se cuentan.
+- Comprobado en Gretl: $83$ por encima de $50$, $4$ iguales a $50$, $86$ por debajo.
+- Corrección propuesta: en la línea 120, «y aquellas en que A supera el $50$ % del voto». Cambiar el rótulo del =printf= obliga a regenerar =datos.txt=.
+
+** S26B2-7. «¿Por qué duplicar el gasto no acompaña a $100$ veces los puntos…?» — LEVE
+- Línea 301. Anterior al 06-12.
+- Problema: el resto de la práctica dice que un aumento del gasto «se acompaña de» puntos; aquí el sujeto y el complemento están invertidos y la frase se lee dos veces.
+- Corrección propuesta: «¿Por qué a duplicar el gasto no le corresponden $100$ veces los puntos de un $1$ % más?».
+
+** S26B2-8. El pasaje de «las variables candidatas a entrar en logaritmos» está en la página 18, no en la 17 — LEVE
+- Línea 150. La remisión es del 06-12.
+- Problema: el enlace lleva a la página 17 de la lección 15, donde empieza «Lo que cambia y lo que no» (transparencia). La frase que la práctica parafrasea, «Las variables candidatas a entrar en logaritmos son cantidades positivas con rango amplio», está en los apuntes de ese apartado, en la página 18.
+- Comprobado: =pdftotext= de las páginas 17 y 18.
+- Corrección propuesta: =#page=18=, o dejarlo si el criterio es enlazar al inicio del apartado.
+
+* Incoherencias con S25-B y con la lección 15
+
+- Con S25-B: el supuesto de exogeneidad se enuncia con redacciones distintas (S26B2-1 aquí, S25B2-2 allí). Conviene una sola.
+- Con S25-B: el error estándar de la suma, el intervalo y la reconstrucción del $F$ se describen igual y con los mismos nombres de variables. S25-B imprime el cociente $(\mathrm{SRC}_r-\mathrm{SRC})/\mathfrak s^2$ en la salida; S26-B imprime las dos sumas de cuadrados y hace el cociente en el texto, con las cifras a la vista. Sin hallazgo.
+- Con la lección 15: la lectura nivel-log, la distinción entre el cálculo exacto y el aproximado, la comparabilidad de los $R^2$ y la entrada en niveles de las variables que ya son porcentajes coinciden con la lección. Sin hallazgo.

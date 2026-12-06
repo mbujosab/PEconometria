@@ -1,0 +1,169 @@
+#+title: Auditoría de comprensión de la práctica S25-B (Cobb–Douglas con =greene9_1=) (2026-12-06)
+
+Estado leído: =org-pract/S25-Prct-B-greene-cobb-douglas.org= del 23-11-2026 17:30 (PDF y HTML compilados a las 17:31, PDF de 7 páginas), sus tres salidas =modeloLogLog.txt=, =restriccion.txt= y =restringido.txt= (23-11 17:31), el guion =org-pract/guiones/S25-Prct-B-greene-cobb-douglas.inp= (08-11 14:02), la práctica hermana =S26-Prct-B-vote1-gasto-electoral.org= (23-11 16:11) y la lección 15 =org-lessons/S23-Lecc15.org= del 05-12 17:17 (PDF de 20 páginas, compilado a las 17:17). Para saber lo que el alumno ya tiene: lecciones 9, 13, 14 y 15 (PDF y =.org=), las prácticas S04-A, S07-A, S07-C, S11-A, S18-A, S18-C, S20-A y S20-B, y =grep= sobre todas las prácticas S04–S22. De =doc/prompts/= solo se han abierto el encargo, la Guía y la estructura del informe modelo. *Nada aplicado; ningún fichero del repositorio tocado salvo este informe.*
+
+Lo comprobado de forma sistemática, sin hallazgo (salvo donde se indica):
+- el guion: copiado a un directorio temporal fuera del repositorio y ejecutado con =DIRECTORIO=<tmp> gretlcli -b= (Gretl 2022c); termina sin errores y las tres salidas son idénticas byte a byte (=diff=) a los =.txt= del repositorio. El =.inp= coincide línea a línea con los bloques =Abrir=, =ModeloLogLog=, =Restriccion= y =Restringido= del =.org= (más las líneas =outfile=/=readfile= de rigor);
+- todas las cifras de los «Lo que debe observar», de las preguntas y de las respuestas, una a una contra los =.txt=: $0{,}805$ ($0{,}126$), $0{,}245$ ($0{,}107$), $R^2=0{,}973$, $\mathfrak s=0{,}236$, $t=6{,}37$ y $2{,}30$, $p=0{,}03$, correlación $0{,}952$, constante $1{,}844$, $A=6{,}3$, rangos de =labor= ($4{,}1$–$490$) y =capital= ($1{,}5$–$435$), suma $1{,}051$ ($0{,}041$), $t=1{,}24$, $F=1{,}54$, $F_c=4{,}30$, $p=0{,}23$, intervalo $[0{,}966;\,1{,}135]$, $0{,}289$ ($0{,}102$), $0{,}711$, SRC $1{,}222\to1{,}308$, $R^2$ restringido $0{,}259$;
+- las cifras derivadas, recalculadas: $(1{,}051-1)/0{,}041=1{,}244$; $1{,}24^2=1{,}538$; $e^{1{,}844}=6{,}32$; $(1{,}307857-1{,}222260)/0{,}235706^2=1{,}5407$; $1-0{,}289=0{,}711$; $1{,}051-1=0{,}051$; con Gretl, $t$ exacto de la suma $1{,}2412$ ($t^2=1{,}5407=F$) e intervalo $[0{,}96605;\,1{,}13517]$ (los porcentajes $3$ % y $13$ % de la Actividad 4, en S25B-5);
+- los 20 enlaces salientes: el =CUSTOM_ID= existe en el =.org= de destino y el =id= en su HTML compilado, y la página =#page= del PDF local (=pdftotext -f N -l N=) contiene el pasaje o la actividad citados (lección 15 pp. 13, 14 y 15; lección 13 p. 17; lección 14 p. 4; lección 9 p. 16; lección 16 p. 13; S04-A p. 2; S07-C p. 3; S07-A pp. 2 y 4; S11-A p. 2; S18-A p. 3; S18-C p. 5; S20-A pp. 3 y 6). Los títulos citados entre comillas («Cobb–Douglas: elasticidades y rendimientos a escala», «Varias categorías: una indicadora menos que grupos») son literales;
+- los enlaces entrantes: S26-B (=#page=2=, =#rendimientos-constantes=, Actividad 2) y S26-C (=#page=1=, =#modelo-log-log=, Actividad 1) llegan a la actividad nombrada; =index.org= enlaza el PDF, el HTML y el guion; ninguna lección enlaza esta práctica;
+- lo atribuido a la lección 15 (modelo, cifras, «elasticidades parciales», restricción, modelo restringido, SRC, cautelas, $E[V\mid\boldsymbol X]=\mathit 0$, cita de S18-C «menos de una de cada tres veces»): coincide con el texto actual de la lección salvo lo señalado en S25B-1, S25B-3 y el apartado final;
+- los comandos que la práctica da por conocidos, buscados en S04–S22: =open=, =summary --simple=, =printf=, =series=, =scalar=, =corr=, =sqrt=, =ols=, =$coeff=, =$stderr=, =$df=, =$ess=, =$sigma=, =$vcv=, =critical(t,…)= y =critical(F,…)=, =restrict --quiet=, =$test=, =$pvalue= aparecen antes; =logs= y =exp= no (S25B-9);
+- los rótulos de menú citados, en el catálogo español de Gretl instalado (=gretl.mo= de 2022c): «Añadir → Logaritmos de las variables seleccionadas», «Contrastes → Restricciones lineales» y «Archivo de muestra» existen; «Abrir datos» no (S25B-10).
+
+* Veredicto
+
+Sí: un alumno que ha seguido el curso hasta la lección 15 puede hacer la práctica solo. El guion se ejecuta sin errores, todas las cifras coinciden con las salidas y con la lección, y cada bloque de código va explicado. No hay ningún hallazgo grave.
+
+El obstáculo principal está en la Actividad 3 y en la respuesta 4. La Actividad 3 dice «con $\gamma=1-\alpha$» y escribe el modelo que resulta de sustituir $\alpha=1-\gamma$ (S25B-1): un alumno que intente rehacer el álgebra llega a otra ecuación. La respuesta 4 atribuye a la colinealidad que el ajuste empeore poco, cuando la colinealidad explica que los coeficientes se muevan mucho y en sentidos opuestos, y lo que hace pequeño el aumento de la SRC es que $1{,}051$ esté a $1{,}24$ errores estándar de $1$ (S25B-2). Además, la práctica enuncia como exactas las lecturas de las elasticidades, que la lección 15 da como aproximadas (S25B-3), y la respuesta 2 dice que la precisión de un coeficiente no depende del ajuste, en contra de la fórmula $\mathfrak s/\Vert\tilde{\boldsymbol x}_j\Vert_e$ de la lección 14 (S25B-4).
+
+Recuento: *0 graves, 4 medios, 10 leves.* Además, un pasaje que remite a la lección 16 (apartado propio), que el alumno puede seguir con lo que el texto dice.
+
+* Hallazgos
+
+** S25B-1. «Con $\gamma=1-\alpha$» y una ecuación que resulta de $\alpha=1-\gamma$ — MEDIA
+
+- /Dónde/: =org-pract/S25-Prct-B-greene-cobb-douglas.org=, línea 200.
+- /Cita/: «con $\gamma=1-\alpha$, el modelo se escribe $\log Q-\log L=\beta_1+\gamma\,(\log K-\log L)+U$».
+- /Problema/: sustituir $\gamma=1-\alpha$ en $\log Q=\beta_1+\alpha\log L+\gamma\log K+U$ da $\log Q-\log K=\beta_1+\alpha\,(\log L-\log K)+U$, no la ecuación escrita. La ecuación escrita sale de $\alpha=1-\gamma$, que es lo que dice la lección 15 (p. 14: «con $\alpha=1-\gamma$, $\log Q-\log L=\log A\,\mathit 1+\gamma\,(\log K-\log L)+U$») y lo que la propia práctica usa dos líneas después («$1$ menos ese coeficiente es $\hat\alpha$ restringido»). El alumno que rehace la sustitución no llega al modelo que se estima. El paso de pasar $\log L$ al lado izquierdo tampoco se dice: la lección 13 (p. 17) solo muestra la sustitución de una igualdad ($\beta_{\text{nox}}=\beta_{\text{stratio}}$, «sacando factor común»), que no cambia el regresando; el cambio de regresando solo se menciona en una frase de su p. 18.
+- /Comprobado/: el álgebra de las dos sustituciones; el texto de la lección 15 (=S23-Lecc15.org=, línea 379) y de la lección 13 (pp. 17–18). S26-B, línea 193, sustituye correctamente el coeficiente que desaparece («con $\beta_3=-\beta_2$»).
+- /Propuesta/: «con $\alpha=1-\gamma$, el término $\alpha\log L$ es $\log L-\gamma\log L$; restando $\log L$ de los dos lados, el modelo se escribe $\log Q-\log L=\beta_1\,\mathit 1+\gamma\,(\log K-\log L)+U$». Puede añadirse el enlace a la Actividad 4 de S20-A (=#igualdad-coeficientes=), donde el alumno ya construyó un modelo restringido por sustitución.
+
+** S25B-2. La respuesta 4 atribuye a la colinealidad que el ajuste empeore poco — MEDIA
+
+- /Dónde/: línea 274 (respuesta 4), para la pregunta de la línea 251.
+- /Cita/: «hay que repartir una reducción de $0{,}051$. Como los dos regresores están muy correlados, el ajuste distingue mal cuánto corresponde a cada uno, y la restricción mueve los dos coeficientes a la vez, el del capital hacia arriba y el del trabajo hacia abajo, con un coste pequeño en la suma de cuadrados ($1{,}222$ a $1{,}308$): la restricción se impone en una dirección en la que los datos apenas distinguen.»
+- /Problema/: mezcla dos preguntas con respuestas distintas, y la segunda es incorrecta.
+  1. /Por qué el ajuste empeora poco/: el aumento de la SRC es $t^2\,\mathfrak s^2=1{,}54\,\mathfrak s^2$, y es pequeño porque la suma libre, $1{,}051$, está a $1{,}24$ errores estándar de $1$. La correlación entre los regresores no lo reduce: hace que los estimadores de $\alpha$ y $\gamma$ tengan correlación negativa ($-0{,}95$), y por eso la /suma/ se estima con precisión (error estándar $0{,}041$, frente a $0{,}126$ y $0{,}107$ de cada coeficiente). La restricción recae sobre la combinación que los datos distinguen bien, al revés de lo que dice la última frase.
+  2. /Por qué cambian los dos/: lo que la colinealidad explica es que los dos coeficientes se muevan mucho y en sentidos opuestos ($\hat\alpha$ baja $0{,}094$ y $\hat\gamma$ sube $0{,}044$), a lo largo de la diferencia $\hat\alpha-\hat\gamma$, que los datos distinguen mal (error estándar $0{,}230$).
+  Además, «repartir una reducción de $0{,}051$» hace esperar que bajen los dos coeficientes, y la frase siguiente dice que uno sube. El alumno aprende que una colinealidad fuerte abarata cualquier restricción, lo cual es falso.
+- /Comprobado/: con =gretlcli= sobre los datos de la práctica, $\widehat{\mathrm{Cov}}(\hat\alpha,\hat\gamma)=-0{,}012858$, correlación entre los estimadores $-0{,}9525$, error estándar de la suma $0{,}0408$ y de la diferencia $0{,}2304$, y $(1{,}307857-1{,}222260)/\mathfrak s^2=1{,}5407=1{,}2412^2$. Las cifras $-0{,}95$ y $0{,}230$ no están en ninguna salida de la práctica. La correlación entre dos estimadores ya la vio el alumno en S20-A, Actividad 6 (=corrEst=, elipse de =nox= y =lnox=).
+- /Propuesta/: «La suma de cuadrados sube poco porque la suma libre, $1{,}051$, está a $1{,}24$ errores estándar de $1$: el aumento es $1{,}24^2=1{,}54$ veces $\mathfrak s^2$. Los dos coeficientes cambian en sentidos opuestos porque, con los regresores tan correlados, sus estimadores tienen correlación negativa (como en la elipse de S20-A): la suma se estima con precisión, la diferencia no, y el ajuste restringido corrige la suma moviendo sobre todo la diferencia.» Si se quiere citar la correlación de los estimadores, debe añadirse al =printf= de la Actividad 2.
+
+** S25B-3. Las lecturas de las elasticidades, enunciadas como exactas — MEDIA
+
+- /Dónde/: líneas 151, 160 y 271 (respuesta 1).
+- /Cita/: «si el trabajo varía en la fracción $p$ con el capital fijo, el valor añadido varía en la fracción $0{,}805\,p$» (151); «si los dos factores aumentan en la misma fracción $p$, el valor añadido aumenta en la fracción $(\alpha+\gamma)\,p$, y la suma vale $1$ cuando los rendimientos son constantes» (160); «el valor añadido varía en la fracción $1{,}051\,p$» (271). También «sus coeficientes son elasticidades» (151), que incluye a la constante.
+- /Problema/: la lección 15 dice «varía /aproximadamente/ en la fracción $\alpha\,p$» y «aumenta /aproximadamente/ en la fracción $(\alpha+\gamma)\,p$» (p. 14), y dedica la sección de las cuatro formas a distinguir lo aproximado de lo exacto ($\log(1+p)\approx p$). La práctica omite la condición tres veces, y la Actividad 4 y la respuesta 5 traducen después el intervalo a porcentajes de rendimientos sin decir que son aproximados. Es una identidad enunciada sin su condición: con $p=0{,}1$, $1{,}1^{0{,}805}-1=0{,}0798$, no $0{,}0805$; al duplicar los dos factores, $2^{1{,}051}=2{,}07$, un $107$ % más, no un $105{,}1$ %. S26-B sí avisa de la aproximación (respuesta 1, línea 325).
+- /Comprobado/: los dos cálculos exactos con Gretl; el texto de la lección 15 (=S23-Lecc15.org=, líneas 126, 160 y 373). La tabla de la transparencia de las cuatro formas (línea 126) omite «aproximadamente», pero los apuntes de la misma lección lo dicen.
+- /Propuesta/: añadir «aproximadamente» en las tres frases, como en la lección 15, y escribir «sus coeficientes de los regresores son elasticidades» o «los coeficientes de =l_labor= y =l_capital= son elasticidades».
+
+** S25B-4. «No del ajuste conjunto»: la respuesta 2 contradice la fórmula del error estándar — MEDIA
+
+- /Dónde/: línea 272 (respuesta 2).
+- /Cita/: «La precisión es baja aunque el ajuste sea alto porque la precisión de cada coeficiente depende de la parte propia de su regresor, no del ajuste conjunto».
+- /Problema/: la lección 14 (p. 4) da $\mathrm{ee}(\hat\beta_j)=\mathfrak s/\Vert\tilde{\boldsymbol x}_j\Vert_e$: la precisión depende de las dos cosas, de $\mathfrak s$, que es pequeño porque el ajuste es bueno, y de la longitud de la parte propia. La respuesta enseña que el ajuste no influye en la precisión, lo cual es falso. Lo que la pregunta busca es que un $R^2$ alto no basta: con $\mathfrak s=0{,}236$ pequeño, la parte propia es tan corta que el error estándar sigue siendo grande.
+- /Comprobado/: la fórmula en =S21-Lecc14.pdf=, p. 4 («El error estándar de $\hat\beta_j$ es $\mathfrak s/\Vert\tilde{\boldsymbol x}_j\Vert_e$»).
+- /Propuesta/: «La precisión de cada coeficiente depende de $\mathfrak s$ y de la longitud de la parte propia de su regresor ($\mathrm{ee}=\mathfrak s/\Vert\tilde{\boldsymbol x}_j\Vert_e$, lección 14). El buen ajuste hace pequeño $\mathfrak s$, pero =l_labor= y =l_capital= tienen correlación $0{,}952$ y la parte de cada uno que el otro no comparte es corta.»
+
+** S25B-5. «Entre un $3$ % decrecientes y un $13$ % crecientes»: expresión no definida y $13{,}5$ redondeado a $13$ — LEVE
+
+- /Dónde/: líneas 242 y 275.
+- /Cita/: «el contraste deja sin descartar rendimientos a escala entre un $3$ % decrecientes y un $13$ % crecientes».
+- /Problema/: ni la práctica ni la lección 15 dicen qué es un rendimiento a escala «un 13 % creciente»; el alumno tiene que deducir que se refiere a una suma de $1{,}135$ y que el porcentaje es aproximado (S25B-3). El extremo superior del intervalo es $1{,}13517$, un $13{,}5$ %, que redondeado a enteros da $14$, no $13$. El inferior es $0{,}966$, un $3{,}4$ %.
+- /Comprobado/: el intervalo con todos los decimales, con Gretl.
+- /Propuesta/: «deja sin descartar sumas entre $0{,}966$ y $1{,}135$: si los dos factores aumentan un $1$ %, el valor añadido aumentaría aproximadamente entre un $0{,}97$ % y un $1{,}14$ %».
+
+** S25B-6. La potencia con $25$ observaciones: una afirmación que el alumno no puede comprobar — LEVE
+
+- /Dónde/: línea 242.
+- /Cita/: «con $25$ observaciones, un contraste rechaza una hipótesis falsa por poco en una fracción pequeña de las muestras. La actividad 3 de la práctica C de la sesión 18 lo midió […]: con doce observaciones, […] menos de una de cada tres veces».
+- /Problema/: S18-C midió la frecuencia con $n=12$ y $n=120$, y su propia explicación es que la frecuencia depende de cuántos errores estándar separan el valor falso del verdadero ($1{,}6$ con $n=12$, $5{,}2$ con $n=120$), no del número de observaciones por sí solo. Con $25$ observaciones no se ha medido nada, y «por poco» no está definido para estos datos. La palabra «potencia» tampoco se define en la práctica (sí en la nota 2 de la lección 15, que el enlace lleva).
+- /Comprobado/: S18-C, Actividad 3 (=S18-Prct-C-cobertura.org=, sección =falsa-por-poco=): $31{,}9$ % con $n=12$ y $99{,}9$ % con $n=120$, y el párrafo de las desviaciones típicas.
+- /Propuesta/: «La primera es la potencia, la frecuencia con que un contraste rechaza $H_0$ cuando es falsa: con pocos datos, una hipótesis falsa por poco se rechaza pocas veces (S18-C lo midió con doce observaciones: menos de una de cada tres).»
+
+** S25B-7. $E[V\mid\boldsymbol X]=\mathit 0$ sin decir qué es $V$ — LEVE
+
+- /Dónde/: línea 244.
+- /Cita/: «exige el supuesto de exogeneidad del modelo empírico (lección 9), $E[V\mid\boldsymbol X]=\mathit 0$: que lo que la función no recoge, la tecnología, la cualificación del trabajo o la composición de la industria en cada estado, sea ortogonal a las funciones del trabajo y del capital».
+- /Problema/: el modelo de la práctica se escribe con $U$ (líneas 100 y 200), y de pronto aparece $V$ sin presentación. La lección 15 (p. 15) la presenta: «En esa lectura el término de error de la función de producción es $V$, todo lo que influye en el producto y no es trabajo ni capital». El alumno puede leer la glosa como definición de $V$, pero no sabe por qué cambia la letra.
+- /Propuesta/: «… exige que el término de error de la función de producción, $V$, todo lo que influye en el valor añadido y no es trabajo ni capital (la tecnología, …), cumpla el supuesto de exogeneidad del modelo empírico, $E[V\mid\boldsymbol X]=\mathit 0$: que sea ortogonal a las funciones del trabajo y del capital.»
+
+** S25B-8. $\beta_1$ sin definir y el regresor $\mathit 1$ omitido — LEVE
+
+- /Dónde/: líneas 120 y 200.
+- /Cita/: «el =printf= imprime $e^{\hat\beta_1}$, la estimación del factor de escala $A$» (120); «$\log Q-\log L=\beta_1+\gamma\,(\log K-\log L)+U$» (200).
+- /Problema/: la práctica escribe el modelo como $Q=A\,L^{\alpha}K^{\gamma}e^{U}$ y nunca dice que $\beta_1=\log A$; la lección lo dice en la transparencia. La constante es el coeficiente del regresor $\mathit 1$ y la lección escribe $\beta_1\,\mathit 1$ (o $\log A\,\mathit 1$); la línea 200 lo omite.
+- /Propuesta/: en la línea 120, «imprime $e^{\hat\beta_1}$, con $\beta_1=\log A$: la estimación del factor de escala $A$»; en la línea 200, $\beta_1\,\mathit 1$.
+
+** S25B-9. Lista de comandos: tres remisiones inexactas y dos funciones sin mencionar — LEVE
+
+- /Dónde/: línea 111.
+- /Citas y problemas/:
+  - «=restrict= y =$test= (actividad 2 de la práctica A de la sesión 20)»: =$test= no aparece en esa actividad; su primer uso en S20-A es la Actividad 6 (=S20-Prct-A-hprice2-restricciones.org=, línea 402). =$pvalue=, que el texto usa (línea 162), no se menciona; también aparece por primera vez en esa Actividad 6.
+  - «=$vcv= (actividad 6 de S20-A), que allí se leía por posición (=$vcv[3,4]=)»: en S20-A se lee como bloque, =$vcv[3:4,3:4]=; =$vcv[3,4]= es de S20-B (línea 222).
+  - «=series= (sesión 7)»: sin enlace, contra la regla de la Guía §8.
+  - =exp= (línea 133) no se ha usado en ninguna práctica anterior (buscado con =grep= en S04–S22) y no figura en la lista, que dice «Uno solo»; el texto de la línea 120 permite deducir qué hace («imprime $e^{\hat\beta_1}$»), pero no lo nombra. =sqrt= sí se ha usado antes (S11-B, S18-C, S20-A/B) y tampoco se cita.
+- /Propuesta/: =$test= y =$pvalue= con enlace a la Actividad 6 de S20-A; «allí se leía por posición (=$vcv[3:4,3:4]=)»; enlace doble para =series=; añadir =exp= a los comandos nuevos («la función exponencial, $e^x$»).
+
+** S25B-10. «Archivo → Abrir datos» no es el rótulo del menú en el Gretl instalado — LEVE
+
+- /Dónde/: línea 118.
+- /Cita/: «//~Archivo -> Abrir datos -> Archivo de muestra~//».
+- /Problema/: en el catálogo español de Gretl 2022c (el instalado aquí), =_Open data= se traduce «Abrir archivo de datos», que es lo que dicen S04-A y S20-B. S26-B y S22-D dicen también «Abrir datos». *No comprobado* qué versión hay en el laboratorio; una versión posterior podría haber cambiado la traducción.
+- /Propuesta/: comprobar el rótulo en la versión del laboratorio y unificarlo en todas las prácticas.
+
+** S25B-11. La reestimación con =--quiet= al principio de la Actividad 3 no se explica — LEVE
+
+- /Dónde/: líneas 202 y 207.
+- /Cita/: código «=ols l_valadd const l_labor l_capital --quiet=»; texto: «Antes se guarda en =SRC= la suma de cuadrados de los residuos del modelo sin restringir».
+- /Problema/: el texto no dice que el bloque vuelve a estimar el modelo libre ni por qué (que el bloque no dependa de lo que se haya ejecutado antes, y que =$ess= y =$sigma= sean los de ese modelo). Un alumno que no programa ve repetida la estimación de la Actividad 1 sin explicación.
+- /Propuesta/: «El bloque vuelve a estimar el modelo sin restringir con =--quiet=, para que =$ess= y =$sigma= sean los suyos, y guarda en =SRC= …».
+
+** S25B-12. El $t$ de la suma como cociente de valores redondeados — LEVE
+
+- /Dónde/: línea 191.
+- /Cita/: «$(1{,}051-1)/0{,}041=1{,}24$, y $1{,}24^2=1{,}54$».
+- /Problema/: la Guía (§10) pide no escribir un $t$ como cociente de redondeos. Aquí el resultado coincide ($1{,}244$), pero el alumno que recalcule $1{,}24^2$ obtiene $1{,}538$; el valor de Gretl es $t=1{,}2412$, $t^2=1{,}5407$.
+- /Propuesta/: «el $t$ de la suma frente a $1$, la diferencia $1{,}051-1$ dividida por su error estándar, es $1{,}24$ (primera línea de la salida), y su cuadrado es el $F$, $1{,}54$».
+
+** S25B-13. La lectura del $t$ del capital no da la decisión al 5 %, y $\mathfrak s$ sin su rótulo de Gretl — LEVE
+
+- /Dónde/: línea 151.
+- /Cita/: «datos como estos serían raros si la elasticidad del capital fuese cero, pero no mucho, y al 1 % no se rechazaría»; «$\mathfrak s=0{,}236$».
+- /Problema/: al leer una salida, la Guía (§6) pide «se rechaza / no se rechaza al nivel α»; aquí falta la decisión al 5 % (se rechaza), que la respuesta 2 sí da, y «pero no mucho» no dice nada que el valor $p$ no diga. La salida no muestra $\mathfrak s$, sino «D.T. de la regresión 0,235706»; la Guía (§5) pide decir el rótulo junto al nombre del curso.
+- /Propuesta/: «El del capital es $2{,}30$, con valor $p$ $0{,}03$: se rechaza al 5 % que la elasticidad del capital sea cero, y no se rechaza al 1 %»; «$\mathfrak s=0{,}236$ (la "D.T. de la regresión" de Gretl)».
+
+** S25B-14. «Lo que el contraste no dice», «el intervalo dice lo mismo», «bastante crecientes» — LEVE
+
+- /Dónde/: líneas 235 (título de la Actividad 4), 242 y 193.
+- /Cita/: «Lo que el contraste no dice»; «El intervalo de la Actividad 2 […] dice lo mismo con los datos de aquí»; «Contiene al $1$, pero también rendimientos algo decrecientes y bastante crecientes».
+- /Problema/: la Guía (§3) prohíbe la personificación («un contraste no "dice"»). «Lo mismo» no tiene antecedente claro: la frase anterior trata de la frecuencia de rechazo en S18-C, y el intervalo no mide eso. «Bastante» es un adjetivo valorativo en lugar de la cantidad; la lección 15 dice «algo crecientes o algo decrecientes».
+- /Propuesta/: título «Lo que el contraste no permite concluir»; «Con los datos de aquí, el intervalo de la Actividad 2 muestra la consecuencia: deja sin descartar sumas entre $0{,}966$ y $1{,}135$»; «Contiene al $1$, pero también sumas desde $0{,}966$ hasta $1{,}135$».
+
+* Lo que depende de la lección 16
+
+Inventario completo (buscado con =grep= =Lecc16=, «lección 16», =S25-Prct-A=, =S26-Prct=, «indicadora», «Chow», «interacci», =wage1=): un solo pasaje.
+
+- /Línea 162/: «(la lección 16, en [[…S24-Lecc16.pdf#page=13][``Varias categorías: una indicadora menos que grupos'']] ([[…#varias-categorias][html]]), hizo la cuenta análoga para la diferencia de dos coeficientes, con los cuatro grupos de =wage1=)».
+  - /¿Puede seguirlo el alumno?/ Sí. El paréntesis es una remisión complementaria: la frase da la fórmula con palabras («la suma de las dos varianzas más dos veces la covarianza, que =$vcv= proporciona») y el código la aplica. Pero el texto afirma que una lección que el alumno no ha visto «hizo» una cuenta, y el enlace lleva a una lección que no se imparte (con indicadoras, que el alumno no conoce).
+  - /Comprobado/: la lección 16, p. 13, hace esa cuenta ($\mathrm{Var}(\hat\beta_3-\hat\beta_4)$, covarianza $0{,}0019$). La misma cuenta para una diferencia, con la notación condicional del curso, está en la nota 12 de la lección 13 (PDF p. 18, apuntes de «Tres restricciones sobre =hprice2=», ancla =#tres-restricciones=): $Var[\hat\beta_{\text{nox}}-\hat\beta_{\text{stratio}}\mid X]=Var[\cdot]+Var[\cdot]-2\,\mathrm{Cov}[\cdot]$, con error estándar $279{,}0$ y $t^2=F=3{,}56$. Esa nota explica además que la tabla de resultados no muestra la covarianza.
+  - /Propuesta/: sustituir la remisión por «(la nota 12 de la [[…S19-Lecc13.pdf#page=18][lección 13]] ([[…#tres-restricciones][html]]) hizo la cuenta análoga para la diferencia $\hat\beta_{\text{nox}}-\hat\beta_{\text{stratio}}$)». La remisión queda así dentro de lo que el alumno ha visto y vale también para el curso completo.
+
+Nada más de la práctica usa indicadoras, interacciones, el contraste de Chow ni las prácticas S25-A, S26-A o S26-C.
+
+* Incoherencias con la otra práctica y con la lección 15
+
+** Con la lección 15
+
+- /Sustitución/: la lección dice «con $\alpha=1-\gamma$» y la práctica «con $\gamma=1-\alpha$» para la misma ecuación (S25B-1).
+- /«Aproximadamente»/: la lección lo dice en las dos lecturas de Cobb–Douglas y la práctica lo omite (S25B-3).
+- /El intervalo/: la lección habla de rendimientos «algo crecientes o algo decrecientes»; la práctica, de «algo decrecientes y bastante crecientes» y de «un $3$ % decrecientes y un $13$ % crecientes» (S25B-5, S25B-14).
+- /$V$/: la lección presenta el término de error $V$ antes de escribir el supuesto; la práctica lo escribe sin presentarlo (S25B-7).
+- /La constante/: la lección escribe $\log A\,\mathit 1$ en el modelo restringido; la práctica, $\beta_1$ sin $\mathit 1$ y sin decir que $\beta_1=\log A$ (S25B-8). La lectura de la constante difiere, sin contradecirse: la lección dice que $A$ depende de las unidades y la práctica que el origen de los logaritmos queda fuera de los datos (la regla de la Guía §6).
+- /Cifras/: todas coinciden. La lección redondea a dos cifras en los apuntes ($0{,}81$, $0{,}13$, $0{,}25$, $0{,}11$, correlación $0{,}95$) y la práctica da tres; la transparencia da las mismas tres cifras que la práctica. Los títulos citados y las páginas 13, 14 y 15 corresponden a la lección del 05-12.
+
+** Con S26-B
+
+- /Sustitución/: S26-B (línea 193) sustituye el coeficiente que desaparece, «con $\beta_3=-\beta_2$»; S25-B escribe la sustitución al revés (S25B-1).
+- /Aproximación/: S26-B explica en la respuesta 1 que la lectura con $p$ es aproximada y que falla para variaciones grandes; S25-B presenta como exacta la misma lectura (S25B-3). Las dos prácticas se hacen el mismo día, en este orden: el alumno encuentra primero la versión sin condición.
+- /Varianza de la suma/: S25-B remite a la lección 16 para la fórmula; S26-B usa la misma fórmula sin remisión. Con la propuesta del apartado anterior, las dos quedarían apoyadas en la lección 13.
+- /Menú/: las dos dicen «Archivo → Abrir datos» (S25B-10).
+- Sin contradicción en lo demás: las dos leen los contrastes con «datos como estos (no) serían raros si…» y «se rechaza / no se rechaza al 5 %», glosan $E[V\mid\boldsymbol X]=\mathit 0$ con «lo que el modelo no recoge sea ortogonal a las funciones de los regresores», y reconstruyen el $F$ dividiendo el aumento de la SRC por $\mathfrak s^2$. S26-B remite a S25-B, Actividad 2, para =$vcv= y =critical=, y el enlace es correcto.
+
+* Lo que no se ha podido comprobar
+
+- El rótulo del menú «Abrir datos» en la versión de Gretl del laboratorio (solo el catálogo de la 2022c instalada aquí).
+- La ejecución del guion en la interfaz gráfica, o en la consola línea a línea tras estimar el modelo por menú (en concreto, si los accesores de la Actividad 2 toman el modelo estimado por menú). Solo se ha ejecutado con =gretlcli -b=.
+- El aspecto del PDF y del HTML compilados más allá del texto extraído con =pdftotext= y de la existencia de las anclas.
